@@ -1,0 +1,24 @@
+<svg width="260" height="140" viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Citizens illustration">
+  <defs>
+    <linearGradient id="personA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="personB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bfdbfe" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="personC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fecdd3" />
+      <stop offset="100%" stop-color="#db2777" />
+    </linearGradient>
+  </defs>
+  <g opacity="0.95">
+    <circle cx="70" cy="50" r="32" fill="url(#personA)" />
+    <rect x="40" y="80" width="60" height="50" rx="14" fill="url(#personA)" />
+    <circle cx="130" cy="45" r="30" fill="url(#personB)" />
+    <rect x="105" y="75" width="50" height="52" rx="12" fill="url(#personB)" />
+    <circle cx="190" cy="55" r="28" fill="url(#personC)" />
+    <rect x="165" y="85" width="50" height="40" rx="12" fill="url(#personC)" />
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "passport_v1": {
+    "vector_store_id": "vs_698d688043c08191a73ef29149dd8d81",
+    "description": "Passport KB version 1"
+  },
+  "passport_v2": {
+    "vector_store_id": "vs_698d688043c08191a73ef29149dd8d81",
+    "description": "Passport KB version 2 (placeholder – update after ingest)"
+  }
+}

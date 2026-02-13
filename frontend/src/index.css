@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: "Noto Sans Devanagari", "Inter", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background-color: #f0f2f8;
+}
+
+.app-shell {
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.7) 0, transparent 50%),
+    radial-gradient(circle at 90% 0%, rgba(255,255,255,0.4) 0, transparent 45%),
+    linear-gradient(135deg, #f8fbff, #f6f0f0);
+  min-height: 100vh;
+}
+
+.gov-header {
+  background: linear-gradient(135deg, #a90011, #c71d1d, #e75252);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.gov-header::after {
+  content: '';
+  display: block;
+  position: relative;
+  height: 4px;
+  width: 100%;
+  margin-top: 6px;
+  background: linear-gradient(90deg, #f6d365, #fda085);
+  opacity: 0.7;
+}
+
+.gov-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+}
+
+.gov-sidebar-card {
+  border: 1px solid #e7edf5;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fdfdfd;
+  box-shadow: 0 15px 25px rgba(25, 39, 89, 0.08);
+}
+
+.notice-board-card {
+  border-left: 4px solid #fcd34d;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(252, 211, 77, 0.08));
+}
+
+.citizen-charter-card {
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.2), rgba(254, 226, 226, 0.4));
+}
+
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
