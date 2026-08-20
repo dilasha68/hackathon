@@ -2,6 +2,19 @@
 
 Voice/text assistant that exposes Nepal’s passport/citizenship/PAN knowledge base through a Flask API and a Vite/React front-end. The backend wraps OpenAI RAG (vector store + file search) with an admin surface for dataset switching and document editing. The frontend offers bilingual chat, voice capture, and an admin console.
 
+> **Prototype status:** This is a hackathon implementation that depends on a separately configured OpenAI API key and vector store. It is not a production government service, and its responses should not replace official guidance.
+
+### Project context and attribution
+
+SajiloSewa was developed in the Protobytes Hackathon 2.0 context around **Team VoiceNepal**. This repository contains Dilasha Adhikari's Flask/OpenAI RAG implementation snapshot. The broader team project and contributor list are available in the [Team VoiceNepal repository](https://github.com/manusharansah/protobytes-2.0-team-VoiceNepal).
+
+The team included:
+
+- [Aman Kumar Ray](https://github.com/amann45)
+- [Aayam Tiwari](https://github.com/aayamtiwari123)
+- [Dilasha Adhikari](https://github.com/dilasha68)
+- [Manu Sharan Kumar](https://github.com/manusharansah)
+
 ### Repository Layout
 
 - `app.py`: Flask server (`/ask`, `/files`, admin APIs).
@@ -9,6 +22,7 @@ Voice/text assistant that exposes Nepal’s passport/citizenship/PAN knowledge b
 - `ingest_kb.py`: Bulk uploader for PDFs, DOCX, CSV, XLS/XLSX, MD into the active OpenAI vector store.
 - `knowledge_base/`: Markdown + source docs surfaced to the model.
 - `frontend/`: Vite + React app (chat UI + admin panel).
+- `requirements.txt`: Python dependencies for the API, ingestion, and evaluation helpers.
 
 ### Prerequisites
 
@@ -20,14 +34,15 @@ Voice/text assistant that exposes Nepal’s passport/citizenship/PAN knowledge b
 
 1. **Clone & install backend deps**
    ```bash
-   git clone <repo-url>
-   cd Dilasha
-   python -m venv venv
-   venv\Scripts\activate  # or source venv/bin/activate
-   pip install flask flask-cors python-dotenv openai
+   git clone https://github.com/dilasha68/hackathon.git
+   cd hackathon
+   python -m venv .venv
+   source .venv/bin/activate
+   # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
    ```
 2. **Configure environment**
-   - Copy `.env` and set:
+   - Copy `.env.example` to `.env` and set:
      ```
      OPENAI_API_KEY=<your key>
      VECTOR_STORE_ID=<existing vs_... id>
@@ -47,7 +62,8 @@ Voice/text assistant that exposes Nepal’s passport/citizenship/PAN knowledge b
 
 1. **Backend** (from repo root):
    ```bash
-   venv\Scripts\activate
+   source .venv/bin/activate
+   # Windows: .venv\Scripts\activate
    python app.py  # serves http://127.0.0.1:5000
    ```
 
@@ -65,7 +81,8 @@ Voice/text assistant that exposes Nepal’s passport/citizenship/PAN knowledge b
 2. Ensure `.env` has `VECTOR_STORE_ID` pointing to your OpenAI vector store.
 3. Run:
    ```bash
-   venv\Scripts\activate
+   source .venv/bin/activate
+   # Windows: .venv\Scripts\activate
    python ingest_kb.py
    ```
    Every supported file (excluding `venv/`, `node_modules/`, etc.) is uploaded and batched into the vector store. Status is printed on completion.
@@ -89,4 +106,9 @@ The current theme uses placeholder gradients. Add your own hero/notice/link imag
 - **Admin 403**: set `ADMIN_ACCESS_CODE` and pass it via `X-Admin-Code` header (frontend input handles this automatically once set).
 - **Voice input unavailable**: browsers must support Web Speech API (Chrome recommended).
 
-Feel free to adapt the instructions above for your team’s onboarding docs. Pull requests should update this README if the workflow changes.
+### Responsible-use boundaries
+
+- The knowledge base is a project dataset and may become outdated; verify important information against official government sources.
+- The assistant retrieves and explains information but does not make legal or eligibility decisions.
+- Never commit `.env`, API keys, vector-store credentials, or real user conversation data.
+- Browser speech recognition support varies by browser and language.
